@@ -8,7 +8,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import lu.cnfpcfullstackd.tfl_api.entity.TflListing;
+import jakarta.validation.Valid;
+import lu.cnfpcfullstackd.tfl_api.dto.request.TflCreatingListingRequestDTO;
+import lu.cnfpcfullstackd.tfl_api.dto.request.TflUpdateListingRequestDTO;
+import lu.cnfpcfullstackd.tfl_api.dto.response.TflListingResponseDTO;
+
 import lu.cnfpcfullstackd.tfl_api.service.TflListingService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,33 +33,35 @@ public class TflListingController {
 
     // Get all listings
     @GetMapping
-    public List<TflListing> getAllListings() {
+    public List<TflListingResponseDTO> getAllListings() {
         return listingService.getAllListings();
     }
 
     // Get listing by Id
     @GetMapping("/{id}")
-    public TflListing getListingById(@PathVariable Long id) {
+    public TflListingResponseDTO getListingById(@PathVariable Long id) {
 
         return listingService.getListingById(id);
     }
 
-    // POST -Creatig new Listing
+    // POST -Creatig new Listing //request parameter
+
     @PostMapping
-    public ResponseEntity<TflListing> creaListing(@RequestBody TflListing listing) {
-        TflListing created = listingService.createListing(listing);
+    public ResponseEntity<TflListingResponseDTO> creaListing(@Valid @RequestBody TflCreatingListingRequestDTO dto) {
+        TflListingResponseDTO created = listingService.createListing(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     // GET - Search by status
     @GetMapping("/search")
-    public List<TflListing> getListingbyStatus(@RequestParam String status) {
+    public List<TflListingResponseDTO> getListingbyStatus(@RequestParam String status) {
         return listingService.searchByStatus(status);
     }
 
     // PUT - Update listing
     @PutMapping("/{id}")
-    public TflListing updateListing(@PathVariable Long id, @RequestBody TflListing updatedListing) {
+    public TflListingResponseDTO updateListing(@PathVariable Long id,
+            @Valid @RequestBody TflUpdateListingRequestDTO updatedListing) {
         return listingService.updateListing(id, updatedListing);
     }
 
